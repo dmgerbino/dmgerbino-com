@@ -428,7 +428,6 @@ a.stat:active { background: color-mix(in srgb, var(--color-secondary) 14%, var(-
 .recap ul { margin: var(--space-xs) 0 var(--space-sm); padding-left: 1.25rem; }
 .recap-graphics { display: flex; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
 .recap-graphics img { flex: 0 0 16rem; width: 16rem; height: auto; border-radius: var(--radius-md); scroll-snap-align: start; }
-.recap-video video, .home-card video { width: 100%; max-height: 70vh; border-radius: var(--radius-md); background: #000; }
 .table-scroll { overflow-x: auto; }
 .results { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .results th { text-align: left; font-size: 0.875rem; font-weight: 600; color: var(--color-text-muted); padding: 8px; border-bottom: 1px solid var(--color-border); }

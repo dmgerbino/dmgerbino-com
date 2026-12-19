@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { clarkson } from '../data/home';
-import { games, recaps, explainers, season } from '../data/clarkson';
+import { games, recaps, season } from '../data/clarkson';
 
 // Ranked teams show a plain number before the name: "11 Quinnipiac".
 const ranked = (name: string, rank?: number | null) => (rank ? `${rank} ${name}` : name);
@@ -14,13 +14,13 @@ const siteWord = (s: string) => (s === 'home' ? 'vs' : s);
 
 <Base
   title="Clarkson Golden Knights men's hockey — David Gerbino"
-  description={`Clarkson Golden Knights men's hockey, ${season}: ${clarkson.overall} overall and ${clarkson.ecac} in ECAC Hockey, every result and game recap with mobile graphics and narrated video.`}
+  description={`Clarkson Golden Knights men's hockey, ${season}: ${clarkson.overall} overall and ${clarkson.ecac} in ECAC Hockey, every result and game recap with mobile stats graphics.`}
 >
   <h1>{ranked('Clarkson', clarkson.rank)} Golden Knights men's hockey</h1>
   <p class="home-intro">
     Game recaps of my alma mater's men's hockey team, Clarkson University
-    (Class of 1987), built from box scores with phone-sized graphics and
-    narrated video. Clarkson plays in ECAC Hockey.
+    (Class of 1987), built from box scores with phone-sized stats graphics.
+    Clarkson plays in ECAC Hockey.
   </p>
 
   <div class="stat-grid hockey-grid">
@@ -57,23 +57,7 @@ const siteWord = (s: string) => (s === 'home' ? 'vs' : s);
       ) : (
         <p class="empty-note">[GRAPHICS TO ADD]</p>
       )}
-      {r.videos.length > 0 &&
-        r.videos.map((v) => (
-          <figure class="recap-video">
-            <video controls preload="metadata" src={`/clarkson/${r.slug}/${v.file}`}></video>
-            <figcaption class="meta home-muted">{v.label}</figcaption>
-          </figure>
-        ))}
     </article>
-  ))}
-
-  <h2 class="lane">Explainers</h2>
-  {explainers.map((e) => (
-    <div class="card home-card">
-      <p class="stat-title">{e.title}</p>
-      <p class="meta home-muted">{e.line}</p>
-      {e.video ? <video controls preload="metadata" src={e.video}></video> : <p class="empty-note">[VIDEO TO ADD]</p>}
-    </div>
   ))}
 
   <h2 class="lane">{season} results <span class="lane-aside">Clarkson score first</span></h2>

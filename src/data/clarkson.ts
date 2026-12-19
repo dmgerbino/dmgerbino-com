@@ -58,7 +58,10 @@ export const games: Game[] = [
   { date: '2027-02-27', site: 'home', opponent: 'Harvard', ecac: true, note: '7 PM' },
 ];
 
-/** Game recaps David has made with his clarkson-recap skill, newest first. */
+/**
+ * Game recaps David has made with his clarkson-recap skill, newest first.
+ * The site publishes the report and the stats graphics only, not the videos.
+ */
 export interface Recap {
   date: string;
   title: string;
@@ -66,7 +69,6 @@ export interface Recap {
   /** Graphics go in public/clarkson/<slug>/; list file names and alt text. */
   slug: string;
   graphics: { file: string; alt: string }[];
-  videos: { file: string; label: string }[];
 }
 
 export const recaps: Recap[] = [
@@ -81,7 +83,6 @@ export const recaps: Recap[] = [
       'Record after the weekend: 7-8-1 overall, 3-3-0 in ECAC Hockey.',
     ],
     graphics: [],
-    videos: [],
   },
   {
     date: '2026-11-20',
@@ -94,14 +95,5 @@ export const recaps: Recap[] = [
       'Clarkson stayed perfect in ECAC Hockey at 3-0-0.',
     ],
     graphics: [],
-    videos: [],
-  },
-];
-
-/** Explainers that go with the recaps. */
-export const explainers: { title: string; line: string; video?: string }[] = [
-  {
-    title: 'Division I men\'s college hockey conferences',
-    line: 'The six Division I conferences, from Atlantic Hockey America to the NCHC, plus the independents, in under a minute.',
   },
 ];
