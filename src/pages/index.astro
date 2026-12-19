@@ -1,57 +1,210 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import {
+  scoreboard, activity, births, deaths, earnings, economy, research,
+  webApps, androidApps, lab,
+} from '../data/home';
 
-const writing = (await getCollection('writing', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
-const projects = (await getCollection('projects'))
-  .filter((p) => p.data.status !== 'archived')
-  .sort((a, b) => a.data.order - b.data.order);
-const iso = (d: Date) => d.toISOString().slice(0, 10);
+const totals = activity.map((m) => (m.added ?? 0) + (m.updates ?? 0));
+const max = Math.max(1, ...totals);
+const px = (n: number | null) => Math.round(((n ?? 0) / max) * 100);
+const addedSum = activity.reduce((s, m) => s + (m.added ?? 0), 0);
+const updatesSum = activity.reduce((s, m) => s + (m.updates ?? 0), 0);
+const monthName = (m: string) =>
+  new Date(`${m}-01T12:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const counted = activity.filter((m) => m.added !== null);
 ---
 
 <Base
-  title="David Gerbino — fintech data products and research, built with AI"
-  description="David Gerbino builds fintech data products with AI-assisted development and publishes recurring research on DMARC adoption, AI answer engine visibility (GEO), and search visibility (SEO) across banks, credit unions, and neobanks."
+  title="David Gerbino — fintech data reports, research and apps, built with AI"
+  description="David Gerbino builds fintech data products with AI: reports on U.S. bank and credit union failures, new bank charters and quarterly bank earnings, monthly U.S. economy reports, research on DMARC, GEO and SEO across banks, and web and Android apps."
 >
   <h1>David Gerbino</h1>
-  <p>
-    I build fintech data products solo, with AI-assisted development, and
-    publish recurring research on how banks, credit unions, and neobanks show
-    up in email authentication (DMARC), AI answer engines (GEO), and search
-    (SEO). This site is the index: everything I build and publish lives here
-    or is linked from here.
+  <p class="home-intro">
+    I build fintech data products solo, on nights and weekends, with AI, and I
+    publish what they turn up. This site is the home for all of it: reports on
+    bank and credit union failures and new bank charters, quarterly bank
+    earnings, monthly reports on the U.S. economy, research on how banks show up
+    in email security, search and AI answers, and the apps I've shipped.
+  </p>
+  <p class="home-intro home-intro-last">
+    The numbers below come from my own reports. Everything I ship is indexed
+    under them, newest first.
   </p>
 
-  <h2>Projects</h2>
-  <ul class="entry-list">
-    {projects.map((p) => (
-      <li>
-        {p.data.url ? <a href={p.data.url}>{p.data.title}</a> : <span>{p.data.title}</span>}
-        <span class="meta">{p.data.description}</span>
-      </li>
+  <div class="stat-grid stat-grid-2">
+    {scoreboard.map((s) => (
+      <a class="stat" href={s.href}>
+        <p class="stat-label">{s.label}</p>
+        <p class="stat-value">{s.value}</p>
+        <p class="stat-note">{s.note}</p>
+      </a>
     ))}
-  </ul>
-  <p class="meta"><a href="/projects">How each was built →</a></p>
+  </div>
 
-  <h2>Research</h2>
-  <p>
-    Four recurring projects — DMARC adoption, GEO visibility, SEO visibility,
-    and a monthly BLS unemployment visualization — each updated on its own
-    cadence, each published with methodology, sources, and the underlying
-    data.
+  <section aria-labelledby="activity" class="home-activity">
+    <h2 id="activity">What I published, month by month</h2>
+    <p class="meta home-muted">
+      Last 12 months. Each new report, recap, guide or site counts once, and
+      each day a live report was updated counts once.
+    </p>
+    <div class="card">
+      <div class="legend" aria-hidden="true">
+        <span><span class="swatch swatch-new"></span>New</span>
+        <span><span class="swatch swatch-upd"></span>Updates</span>
+      </div>
+      <div class="bars" aria-hidden="true">
+        {activity.map((m, i) => (
+          <div class="bar">
+            {totals[i] > 0 && <b>{totals[i]}</b>}
+            {totals[i] > 0 ? (
+              <>
+                {(m.updates ?? 0) > 0 && <span class="bar-upd" style={`height: ${px(m.updates)}px`}></span>}
+                <span class="bar-new" style={`height: ${px(m.added)}px`}></span>
+              </>
+            ) : (
+              <span class="bar-zero"></span>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="months" aria-hidden="true">
+        {activity.map((m) => <span>{monthName(m.month).slice(0, 1)}</span>)}
+      </div>
+      <table class="visually-hidden">
+        <caption>Published items per month</caption>
+        <tr><th scope="col">Month</th><th scope="col">New</th><th scope="col">Updates</th></tr>
+        {counted.map((m) => (
+          <tr><td>{monthName(m.month)}</td><td>{m.added}</td><td>{m.updates}</td></tr>
+        ))}
+      </table>
+      <p class="stat-note">{addedSum} new · {updatesSum} updates · counted from the report sites since November 2026</p>
+    </div>
+
+    <h3 class="home-sub">On GitHub</h3>
+    <a class="gh-slot" href="https://github.com/dmgerbino">
+      <span>GitHub contribution graph</span>
+      <span class="meta">github.com/dmgerbino →</span>
+    </a>
+  </section>
+
+  <h2 class="lane">Bank births and deaths</h2>
+  <div class="stat-grid stat-grid-wide">
+    <div class="card home-card">
+      <p class="stat-label">Births: new charters</p>
+      <p class="stat-value">{births.value}</p>
+      <p class="stat-note">{births.note}</p>
+      <ul class="entry-list">
+        {births.rows.map((r) => (
+          <li><a href={r.href} class="row-split"><span>{r.label}</span><time>{r.meta}</time></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="card home-card">
+      <p class="stat-label">Deaths: failures</p>
+      <p class="stat-value">{deaths.value}</p>
+      <p class="stat-note">{deaths.note}</p>
+      <ul class="entry-list">
+        {deaths.rows.map((r) => (
+          <li><a href={r.href} class="row-split"><span>{r.label}</span><time>{r.meta}</time></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="lane">Earnings and markets</h2>
+  <div class="stat-grid stat-grid-wide">
+    {earnings.map((s) => (
+      <a class="stat" href={s.href}>
+        {s.tag && <span class="stat-tag">{s.tag}</span>}
+        {s.value ? (
+          <>
+            <p class="stat-label">{s.label}</p>
+            <p class="stat-value">{s.value}</p>
+          </>
+        ) : (
+          <p class="stat-title">{s.label}</p>
+        )}
+        <p class="stat-note">{s.note}</p>
+      </a>
+    ))}
+  </div>
+
+  <h2 class="lane">The economy <span class="lane-aside">Monthly and quarterly</span></h2>
+  <div class="stat-grid">
+    {economy.map((s) =>
+      s.href ? (
+        <a class="stat" href={s.href}>
+          <p class="stat-label">{s.label}</p>
+          {s.value ? <p class="stat-value">{s.value}</p> : <p class="stat-placeholder">[TOP NUMBER]</p>}
+          <p class="stat-note">{s.note}</p>
+        </a>
+      ) : (
+        <div class="stat">
+          <p class="stat-label">{s.label}</p>
+          {s.value ? <p class="stat-value">{s.value}</p> : <p class="stat-placeholder">[TOP NUMBER]</p>}
+          <p class="stat-note">{s.note}</p>
+        </div>
+      )
+    )}
+  </div>
+
+  <h2 class="lane">Research <a href="/research" class="lane-aside">Methods →</a></h2>
+  <div class="stat-grid">
+    {research.map((s) => (
+      <div class="stat">
+        <p class="stat-label">{s.label}</p>
+        {s.value ? <p class="stat-value">{s.value}</p> : <p class="stat-placeholder">[YOUR NUMBER]</p>}
+        <p class="stat-note">{s.note}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2 class="lane">Apps and products</h2>
+  <h3 class="home-sub home-sub-first">Web apps</h3>
+  <div class="stat-grid">
+    {webApps.map((s) => (
+      <a class="stat" href={s.href}>
+        {s.tag && <span class="stat-tag">{s.tag}</span>}
+        <p class="stat-label">{s.label}</p>
+        {s.value ? <p class="stat-value">{s.value}</p> : <p class="stat-placeholder">[YOUR NUMBER]</p>}
+        <p class="stat-note">{s.note}</p>
+      </a>
+    ))}
+  </div>
+
+  <h3 class="home-sub">Android apps on Google Play</h3>
+  {androidApps.length > 0 ? (
+    <div class="stat-grid">
+      {androidApps.map((s) => (
+        <a class="stat" href={s.href}>
+          <p class="stat-title">{s.label}</p>
+          <p class="stat-note">{s.note}</p>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <p class="empty-note">None listed yet. Each Android app appears here the day it goes live on Google Play.</p>
+  )}
+
+  <h3 class="home-sub">In the lab</h3>
+  <p class="meta home-muted">Speed-run builds that haven't shipped. Each one moves up when it does.</p>
+  {lab.length > 0 ? (
+    <div class="lab-strip">
+      {lab.map((a) => (
+        <div class="card lab-card">
+          {a.image && <img src={a.image} alt={`Screenshot of ${a.name}`} loading="lazy" />}
+          <p class="stat-title">{a.name}</p>
+          <p class="meta home-muted">{a.line}</p>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p class="empty-note">[SPEED-RUN APPS TO COME]</p>
+  )}
+
+  <p class="home-offclock">
+    Off the clock: Clarkson hockey game recaps. Older writing is being moved
+    over slowly. <a href="/writing">Writing archive →</a>
   </p>
-  <p class="meta"><a href="/research">The research program →</a></p>
-
-  <h2>Recent writing</h2>
-  <ul class="entry-list">
-    {writing.map((post) => (
-      <li>
-        <time datetime={iso(post.data.pubDate)}>{iso(post.data.pubDate)}</time>
-        <a href={`/writing/${post.id}`}>{post.data.title}</a>
-      </li>
-    ))}
-  </ul>
-  <p class="meta"><a href="/writing">All writing →</a></p>
 </Base>

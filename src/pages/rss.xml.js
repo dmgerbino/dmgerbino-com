@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { reportFeed } from '../data/home';
 
 export async function GET(context) {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).map((post) => ({
@@ -19,12 +20,22 @@ export async function GET(context) {
     categories: ['Research'],
   }));
 
-  const items = [...posts, ...reports].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+  // Reports published on GitHub Pages, so this feed covers everything
+  // David publishes, not only what lives on this domain.
+  const external = reportFeed.map((r) => ({
+    title: r.title,
+    description: r.description,
+    pubDate: new Date(`${r.pubDate}T12:00:00Z`),
+    link: r.link,
+    categories: ['Reports'],
+  }));
+
+  const items = [...posts, ...reports, ...external].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
   return rss({
     title: 'David Gerbino',
     description:
-      'Fintech data products and research: essays on banking data, DMARC, GEO, SEO, and building with AI.',
+      'Fintech data reports, research and apps: bank and credit union failures, charters, earnings, the U.S. economy, DMARC, GEO and SEO, built with AI.',
     site: context.site,
     items,
   });

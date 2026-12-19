@@ -1,40 +1,59 @@
 # David Gerbino — dmgerbino.com
 
-> David Gerbino builds fintech data products with AI-assisted development and
-> publishes recurring research on DMARC email authentication adoption, AI
-> answer engine visibility (GEO), and search visibility (SEO) across banks,
-> credit unions, and neobanks.
+> David Gerbino builds fintech data products solo, with AI, and publishes
+> data-driven reports on U.S. bank and credit union failures, new bank
+> charters, quarterly bank earnings and the U.S. economy, plus recurring
+> research on how banks show up in email security (DMARC), AI answers (GEO)
+> and search (SEO).
 
-David Gerbino builds fintech data products solo, shipping on nights and
-weekends with AI-assisted development. His research program tracks how U.S.
-financial institutions — banks, credit unions, and neobanks — show up in
-email authentication (DMARC), AI answer engines (GEO), and search (SEO), and
-includes a monthly BLS unemployment data visualization project. He writes
-about banking data (FFIEC call reports, NDFI exposure), fintech
-infrastructure, and AI-augmented workflows.
+David Gerbino is a fintech professional who builds on nights and weekends
+with AI-assisted development. Every report is built from primary data:
+FFIEC and NCUA call reports, FDIC and OCC records, and BLS releases.
+dmgerbino.com is the hub; most reports are published on GitHub Pages at
+dmgerbino.github.io and linked from here.
 
-## Projects
+## Bank births and deaths
 
-- [NDFI Tracker](https://ndfi-tracker.com): U.S. bank lending exposure tracker monitoring non-depository financial institution (NDFI) risk across 4,500+ banks using FFIEC call report data
-- [Fintech Newsletters](https://fintechnewsletters.com): curated directory of fintech newsletters
-- [How each was built](https://www.dmgerbino.com/projects): the tech stack and AI-assisted process behind each product
+- [U.S. Bank Failures](https://dmgerbino.github.io/us-bank-failures/): every U.S. bank closed by regulators, each charted from five years of call report data. 7 failures in 2026 ($7.4B in assets) and 2 in 2025.
+- [2026 banking failures recap and 2027 watch](https://dmgerbino.github.io/us-bank-failures/recap/2026/): 9 banks and 17 credit unions failed in 2025 and 2026; 50 banks and 17 credit unions share their profile.
+- [U.S. Credit Union Failures](https://dmgerbino.github.io/us-credit-union-failures/): every federally insured credit union that failed or was merged with NCUA help. 9 in 2025 and 8 in 2026.
+- [U.S. Bank Charter Applications](https://dmgerbino.github.io/us-bank-charter-applications/): the OCC received 58 new national charter filings from January 2025 to mid-December 2026, twice as many in 2026 as in 2025, mostly trust banks for crypto and payments companies.
+- [Bank charter guide](https://dmgerbino.github.io/us-bank-charter-applications/charter-types/): every U.S. charter type, with pros and cons.
+
+## Earnings and markets
+
+- [Bank Earnings Reports](https://dmgerbino.github.io/bank-earnings-reports/): 13 Q3 2026 U.S. bank earnings reports, each compared with estimates and peers, with an infographic and a narrated video.
+- [NVIDIA: Jensen Huang is back](https://dmgerbino.github.io/nvidia-jensen-huang-is-back/): a running record of reactions, NVDA prices and congressional hearings after Jensen Huang's return.
+
+## The U.S. economy
+
+- [The Unemployment Ladder](https://dmgerbino.github.io/us-unemployment-reports/): the six official unemployment rates, U-1 to U-6, each month from BLS data. November 2026: U-3 4.0%, U-6 7.5%.
+- Coming: The Inflation Ladder (CPI), The Job Market Ladder (JOLTS), real wages, and quarterly GDP.
 
 ## Research
 
-- [Research program](https://www.dmgerbino.com/research): recurring research, each project on its own cadence, published with methodology, sources, and underlying data
-  - DMARC adoption across banks, credit unions, and neobanks
-  - GEO — how AI answer engines represent financial institutions
-  - SEO — search visibility companion series (planned)
-  - U.S. unemployment, visualized — monthly BLS data project
+- [Research program](https://www.dmgerbino.com/research): recurring research published with methodology, sources and data.
+  - DMARC adoption across banks, credit unions and neobanks (in progress)
+  - GEO: how AI answer engines represent financial institutions (in progress)
+  - SEO visibility, the companion series (planned)
+
+## Apps and products
+
+- [Fintech Newsletters](https://fintechnewsletters.com): a free directory of 86 fintech newsletters across Substack, beehiiv, LinkedIn and email. Web app.
+- [NDFI Tracker](https://ndfi-tracker.com): U.S. bank lending exposure to non-depository financial institutions across 4,500+ banks, from FFIEC call report data. Web app, prototype.
+- [How each was built](https://www.dmgerbino.com/projects): the stack and AI-assisted process behind each product.
 
 ## Writing
 
-- [Writing index](https://www.dmgerbino.com/writing): essays on fintech, banking data, and AI
+- [Writing index](https://www.dmgerbino.com/writing): essays on fintech, banking data and AI, from 2008 on.
 
 ## Elsewhere
 
-- [X / Twitter](https://x.com/dmgerbino)
+- [X](https://x.com/dmgerbino)
+- [GitHub](https://github.com/dmgerbino)
+- [Changes log](https://www.dmgerbino.com/changes)
+- [RSS](https://www.dmgerbino.com/rss.xml)
 
 ## Contact
 
-- Site: https://www.dmgerbino.com/about
+- [About](https://www.dmgerbino.com/about)

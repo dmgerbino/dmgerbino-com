@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Every change to this site, newest first. Add a line for each change,
+// even small ones like a type size.
+const changes: { date: string; items: string[] }[] = [
+  {
+    date: '2026-12-19',
+    items: [
+      'New homepage: a scoreboard of report numbers, a month-by-month publishing chart, and sections for bank births and deaths, earnings and markets, the economy, research, and apps and products.',
+      'Added this changes log, linked from the footer.',
+      'Added a site share image for links on X and LinkedIn, and a favicon.',
+      'Nav links are taller, so they are easier to tap.',
+      'Added text descriptions to 14 images in older posts.',
+      'The RSS feed and llms.txt now list the report sites on dmgerbino.github.io.',
+      'Added GitHub to the footer and to the site\'s structured data.',
+      'Added the Vercel Web Analytics script, which counts visits once it is turned on in Vercel.',
+    ],
+  },
+  {
+    date: '2026-09-08',
+    items: ['Research section, report layout and chart bundles added.'],
+  },
+];
+---
+
+<Base
+  title="Changes log — David Gerbino"
+  description="Every change to dmgerbino.com, by date, newest first."
+>
+  <h1>Changes log</h1>
+  <p class="home-muted">Every change to this site, by date, newest first.</p>
+  {changes.map((c) => (
+    <section>
+      <h2><time datetime={c.date}>{c.date}</time></h2>
+      <ul>
+        {c.items.map((i) => <li>{i}</li>)}
+      </ul>
+    </section>
+  ))}
+</Base>

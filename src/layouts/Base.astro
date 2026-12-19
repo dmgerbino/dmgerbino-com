@@ -28,7 +28,8 @@ const {
   image,
   wide = false,
 } = Astro.props;
-const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+// Every page gets a share card: its own when given, else the site card.
+const imageUrl = new URL(image ?? '/og/home.png', Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '') || Astro.site;
 
 const SITE_NAME = 'David Gerbino';
@@ -51,7 +52,7 @@ const siteGraph = [
     '@id': 'https://www.dmgerbino.com/#person',
     name: 'David Gerbino',
     url: 'https://www.dmgerbino.com',
-    sameAs: ['https://x.com/dmgerbino'],
+    sameAs: ['https://x.com/dmgerbino', 'https://github.com/dmgerbino'],
     knowsAbout: [
       'fintech',
       'banking data',
@@ -63,6 +64,10 @@ const siteGraph = [
       'generative engine optimization (GEO)',
       'search engine optimization (SEO)',
       'U.S. labor market data (BLS)',
+      'U.S. bank and credit union failures',
+      'bank charter applications',
+      'bank earnings analysis',
+      'U.S. economic indicators (CPI, JOLTS, GDP)',
     ],
   },
 ];
@@ -89,20 +94,28 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={imageUrl} />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    {!image && <meta property="og:image:alt" content="David Gerbino: fintech data reports, research and apps, built with AI" />}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@dmgerbino" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <meta name="twitter:image" content={imageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(allJsonLd)} />
+    <!-- Vercel Web Analytics: counts visits once it's turned on for this project in Vercel. -->
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
 
     <script is:inline>
       // Theme: honor saved choice, else OS preference. Inline to avoid FOUC.
@@ -142,8 +155,10 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       <div class="wrap">
         <span>© {new Date().getFullYear()} David Gerbino</span>
         <a href="https://x.com/dmgerbino">X</a>
+        <a href="https://github.com/dmgerbino">GitHub</a>
         <a href="/rss.xml">RSS</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/changes">Changes log</a>
       </div>
     </footer>
     <script is:inline>
