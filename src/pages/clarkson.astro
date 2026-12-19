@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { clarkson } from '../data/home';
+import { games, recaps, explainers, season } from '../data/clarkson';
+
+// Ranked teams show a plain number before the name: "11 Quinnipiac".
+const ranked = (name: string, rank?: number | null) => (rank ? `${rank} ${name}` : name);
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const played = games.filter((g) => g.result);
+const upcoming = games.filter((g) => !g.result);
+const siteWord = (s: string) => (s === 'home' ? 'vs' : s);
+---
+
+<Base
+  title="Clarkson Golden Knights men's hockey — David Gerbino"
+  description={`Clarkson Golden Knights men's hockey, ${season}: ${clarkson.overall} overall and ${clarkson.ecac} in ECAC Hockey, every result and game recap with mobile graphics and narrated video.`}
+>
+  <h1>{ranked('Clarkson', clarkson.rank)} Golden Knights men's hockey</h1>
+  <p class="home-intro">
+    Game recaps of my alma mater's men's hockey team, Clarkson University
+    (Class of 1987), built from box scores with phone-sized graphics and
+    narrated video. Clarkson plays in ECAC Hockey.
+  </p>
+
+  <div class="stat-grid hockey-grid">
+    <div class="stat">
+      <p class="stat-label">Overall · {season}</p>
+      <p class="stat-value">{clarkson.overall}</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">ECAC Hockey</p>
+      <p class="stat-value">{clarkson.ecac}</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Last game · {fmt(clarkson.lastGame.date)}</p>
+      <p class="hockey-score">{clarkson.lastGame.result} {clarkson.lastGame.score}</p>
+      <p class="stat-note">{clarkson.lastGame.site} {ranked(clarkson.lastGame.opponent, clarkson.lastGame.opponentRank)}</p>
+    </div>
+  </div>
+  <p class="stat-note">Next: {clarkson.next}</p>
+
+  <h2 class="lane">Game recaps</h2>
+  {recaps.map((r) => (
+    <article class="card home-card recap">
+      <p class="stat-note">{r.date}</p>
+      <h3 class="home-sub home-sub-first">{r.title}</h3>
+      <ul>
+        {r.lines.map((l) => <li>{l}</li>)}
+      </ul>
+      {r.graphics.length > 0 ? (
+        <div class="recap-graphics">
+          {r.graphics.map((g) => (
+            <img src={`/clarkson/${r.slug}/${g.file}`} alt={g.alt} loading="lazy" width="1080" height="1350" />
+          ))}
+        </div>
+      ) : (
+        <p class="empty-note">[GRAPHICS TO ADD]</p>
+      )}
+      {r.videos.length > 0 &&
+        r.videos.map((v) => (
+          <figure class="recap-video">
+            <video controls preload="metadata" src={`/clarkson/${r.slug}/${v.file}`}></video>
+            <figcaption class="meta home-muted">{v.label}</figcaption>
+          </figure>
+        ))}
+    </article>
+  ))}
+
+  <h2 class="lane">Explainers</h2>
+  {explainers.map((e) => (
+    <div class="card home-card">
+      <p class="stat-title">{e.title}</p>
+      <p class="meta home-muted">{e.line}</p>
+      {e.video ? <video controls preload="metadata" src={e.video}></video> : <p class="empty-note">[VIDEO TO ADD]</p>}
+    </div>
+  ))}
+
+  <h2 class="lane">{season} results <span class="lane-aside">Clarkson score first</span></h2>
+  <div class="table-scroll">
+    <table class="results">
+      <caption class="visually-hidden">Clarkson {season} results</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Result</th><th scope="col">ECAC</th></tr></thead>
+      <tbody>
+        {played.map((g) => (
+          <tr>
+            <td><time datetime={g.date}>{fmt(g.date)}</time></td>
+            <td>{siteWord(g.site)} {ranked(g.opponent, g.rank)}{g.note && g.note !== 'OT' ? ` · ${g.note}` : ''}</td>
+            <td class="num">{g.result} {g.score}{g.note === 'OT' ? ' OT' : ''}</td>
+            <td>{g.ecac ? 'Yes' : ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="stat-note">Ranks are from the USCHO poll at game time; ranks for October and November opponents haven't been checked yet.</p>
+
+  <h2 class="lane">Still to play</h2>
+  <div class="table-scroll">
+    <table class="results">
+      <caption class="visually-hidden">Clarkson remaining games</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Time (ET)</th><th scope="col">ECAC</th></tr></thead>
+      <tbody>
+        {upcoming.map((g) => (
+          <tr>
+            <td><time datetime={g.date}>{fmt(g.date)}</time></td>
+            <td>{siteWord(g.site)} {ranked(g.opponent, g.rank)}</td>
+            <td class="num">{g.note}</td>
+            <td>{g.ecac ? 'Yes' : ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="home-offclock">
+    Sources: <a href="https://www.collegehockeynews.com/schedules/team/Clarkson/14">College Hockey News</a>
+    and <a href="https://clarksonathletics.com/sports/mens-ice-hockey">Clarkson Athletics</a>.
+  </p>
+</Base>

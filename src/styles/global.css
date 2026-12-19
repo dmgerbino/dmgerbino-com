@@ -424,3 +424,13 @@ a.stat:active { background: color-mix(in srgb, var(--color-secondary) 14%, var(-
 }
 .hockey-grid { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); margin: var(--space-sm) 0; }
 .hockey-score { font-family: var(--font-mono); font-size: 2.441rem; font-weight: 700; line-height: 1.1; margin: 0; font-variant-numeric: tabular-nums; }
+.recap { margin-bottom: var(--space-sm); }
+.recap ul { margin: var(--space-xs) 0 var(--space-sm); padding-left: 1.25rem; }
+.recap-graphics { display: flex; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
+.recap-graphics img { flex: 0 0 16rem; width: 16rem; height: auto; border-radius: var(--radius-md); scroll-snap-align: start; }
+.recap-video video, .home-card video { width: 100%; max-height: 70vh; border-radius: var(--radius-md); background: #000; }
+.table-scroll { overflow-x: auto; }
+.results { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.results th { text-align: left; font-size: 0.875rem; font-weight: 600; color: var(--color-text-muted); padding: 8px; border-bottom: 1px solid var(--color-border); }
+.results td { padding: 8px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.results .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
