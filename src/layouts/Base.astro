@@ -52,7 +52,11 @@ const siteGraph = [
     '@id': 'https://www.dmgerbino.com/#person',
     name: 'David Gerbino',
     url: 'https://www.dmgerbino.com',
-    sameAs: ['https://x.com/dmgerbino', 'https://github.com/dmgerbino'],
+    sameAs: [
+      'https://x.com/dmgerbino',
+      'https://github.com/dmgerbino',
+      'https://www.linkedin.com/in/davidgerbino',
+    ],
     knowsAbout: [
       'fintech',
       'banking data',
@@ -156,6 +160,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
         <span>© {new Date().getFullYear()} David Gerbino</span>
         <a href="https://x.com/dmgerbino">X</a>
         <a href="https://github.com/dmgerbino">GitHub</a>
+        <a href="https://www.linkedin.com/in/davidgerbino">LinkedIn</a>
         <a href="/rss.xml">RSS</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/changes">Changes log</a>

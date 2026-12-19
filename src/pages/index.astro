@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import {
   scoreboard, activity, births, deaths, earnings, economy, research,
-  webApps, androidApps, lab,
+  webApps, androidApps, lab, clarkson,
 } from '../data/home';
 
 const totals = activity.map((m) => (m.added ?? 0) + (m.updates ?? 0));
@@ -13,6 +13,10 @@ const updatesSum = activity.reduce((s, m) => s + (m.updates ?? 0), 0);
 const monthName = (m: string) =>
   new Date(`${m}-01T12:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const counted = activity.filter((m) => m.added !== null);
+// Ranked teams show a plain number before the name: "11 Quinnipiac".
+const ranked = (name: string, rank: number | null) => (rank ? `${rank} ${name}` : name);
+const g = clarkson.lastGame;
+const lastGameDate = new Date(`${g.date}T12:00:00Z`).toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base
@@ -203,8 +207,29 @@ const counted = activity.filter((m) => m.added !== null);
     <p class="empty-note">[SPEED-RUN APPS TO COME]</p>
   )}
 
+  <h2 class="lane">Clarkson hockey <span class="lane-aside">ECAC Hockey</span></h2>
+  <div class="card home-card">
+    <p class="stat-title">{ranked('Clarkson', clarkson.rank)} Golden Knights</p>
+    {clarkson.rank && <p class="stat-note">Ranked {clarkson.rank} in the {clarkson.poll} poll</p>}
+    <div class="stat-grid hockey-grid">
+      <div>
+        <p class="stat-label">Last game · {lastGameDate}</p>
+        <p class="hockey-score">{g.result} {g.score}</p>
+        <p class="stat-note">{g.site} {ranked(g.opponent, g.opponentRank)}</p>
+      </div>
+      <div>
+        <p class="stat-label">Overall</p>
+        <p class="stat-value">{clarkson.overall}</p>
+      </div>
+      <div>
+        <p class="stat-label">ECAC</p>
+        <p class="stat-value">{clarkson.ecac}</p>
+      </div>
+    </div>
+    <p class="stat-note">Next: {clarkson.next}</p>
+  </div>
+
   <p class="home-offclock">
-    Off the clock: Clarkson hockey game recaps. Older writing is being moved
-    over slowly. <a href="/writing">Writing archive →</a>
+    Older writing is being moved over slowly. <a href="/writing">Writing archive →</a>
   </p>
 </Base>

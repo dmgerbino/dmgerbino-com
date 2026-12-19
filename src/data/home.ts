@@ -125,3 +125,28 @@ export const reportFeed: { title: string; description: string; pubDate: string; 
   { title: 'NVIDIA: Jensen Huang is back, and every reaction to it', description: 'A running record of reactions, prices and congressional hearings after Jensen Huang returned to NVIDIA.', pubDate: '2026-11-23', link: `${GH}/nvidia-jensen-huang-is-back/` },
   { title: 'Bank Earnings Reports', description: 'Quarterly results from U.S. banks, compared with estimates and peers, with an infographic and a short narrated video.', pubDate: '2026-11-13', link: `${GH}/bank-earnings-reports/` },
 ];
+
+/**
+ * Clarkson Golden Knights men's hockey (ECAC Hockey). Update after each game.
+ *
+ * Rank nomenclature, NCAA-website style: a ranked team shows a plain number
+ * before its name, "11 Quinnipiac", never "No. 11" or "#11". That applies to
+ * Clarkson too: set `rank` to its national poll rank whenever it is ranked,
+ * and the tile title becomes "{rank} Clarkson". Leave it null when unranked.
+ * `opponentRank` works the same way for the last opponent.
+ */
+export const clarkson = {
+  rank: null as number | null,
+  poll: 'USCHO',
+  lastGame: {
+    date: '2026-12-05',
+    result: 'L',
+    score: '2–8',
+    site: 'at',
+    opponent: 'Quinnipiac',
+    opponentRank: 11 as number | null,
+  },
+  overall: '7-8-1',
+  ecac: '3-3-0',
+  next: 'Jan 1–2 at North Dakota',
+};

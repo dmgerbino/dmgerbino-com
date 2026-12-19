@@ -43,6 +43,10 @@ dmgerbino.github.io and linked from here.
 - [NDFI Tracker](https://ndfi-tracker.com): U.S. bank lending exposure to non-depository financial institutions across 4,500+ banks, from FFIEC call report data. Web app, prototype.
 - [How each was built](https://www.dmgerbino.com/projects): the stack and AI-assisted process behind each product.
 
+## Clarkson hockey
+
+- Game recaps for the Clarkson Golden Knights men's hockey team (ECAC Hockey): mobile infographics and narrated videos. After Dec 5, 2026: 7-8-1 overall, 3-3-0 in ECAC Hockey.
+
 ## Writing
 
 - [Writing index](https://www.dmgerbino.com/writing): essays on fintech, banking data and AI, from 2008 on.
@@ -51,6 +55,7 @@ dmgerbino.github.io and linked from here.
 
 - [X](https://x.com/dmgerbino)
 - [GitHub](https://github.com/dmgerbino)
+- [LinkedIn](https://www.linkedin.com/in/davidgerbino)
 - [Changes log](https://www.dmgerbino.com/changes)
 - [RSS](https://www.dmgerbino.com/rss.xml)
 
